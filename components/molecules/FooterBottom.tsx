@@ -1,5 +1,4 @@
 // components/molecules/FooterBottom.tsx
-"use client";
 
 import { motion } from "framer-motion";
 import { fadeVariants } from "@/lib/motion";
@@ -27,7 +26,7 @@ export const FooterBottom = () => {
           {/* Legal Links + Back to Top */}
           <div className="flex flex-col sm:flex-row items-center gap-6">
             <div className="flex items-center gap-6">
-              <Link
+              {/* <Link
                 href="/terms"
                 variant="ghost"
                 size="sm"
@@ -42,20 +41,20 @@ export const FooterBottom = () => {
                 className="text-gray-400 hover:text-white"
               >
                 Privacy Policy
-              </Link>
+              </Link> */}
               <Link
-                href="/sitemap"
+                href="https://aligoo-digital.agency/"
                 variant="ghost"
                 size="sm"
                 className="text-gray-400 hover:text-white"
               >
-                Sitemap
+                Web Design By Aligoo 
               </Link>
             </div>
             
             {/* Back to Top Button */}
             <OutlineButton
-              color="neutral"
+              color="brand"
               size="sm"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="border-gray-600 text-gray-300 hover:text-white"

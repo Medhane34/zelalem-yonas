@@ -4,7 +4,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFormSubmission } from "@/lib/forms/useFormSubmission";
-import { contactSchema, type ContactData } from "@/lib/forms/schemas";
+import { contactSchema, type ContactFormData } from "@/lib/forms/schemas";
 import { Input, Textarea } from "@heroui/react";
 import { SolidButton } from "@/components/atoms/Button";
 
@@ -16,12 +16,12 @@ interface BaseFormProps {
 
 export const BaseForm = ({ onSuccess, serviceSlug, gaId }: BaseFormProps) => {
   const { submit, loading, error } = useFormSubmission();
-  const { register, handleSubmit, formState: { errors } } = useForm<ContactData>({
+  const { register, handleSubmit, formState: { errors } } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   });
 
-  const onSubmit = (data: ContactData) => {
-    submit({ ...data, serviceSlug, gaId });
+  const onSubmit = (data: ContactFormData) => {
+    submit({ ...data, serviceSlug, formId: gaId });
     if (!error) onSuccess?.();
   };
 
@@ -63,7 +63,7 @@ export const BaseForm = ({ onSuccess, serviceSlug, gaId }: BaseFormProps) => {
         />
       </div>
       {error && <p className="text-red-500 text-sm">{error}</p>}
-      <SolidButton type="submit" loading={loading} color="brand" className="w-full">
+      <SolidButton type="submit" isLoading={loading} color="brand" className="w-full" disabled={loading}>
         {loading ? "Sending..." : "Send Message"}
       </SolidButton>
     </form>

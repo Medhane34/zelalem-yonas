@@ -1,15 +1,18 @@
 "use client";
 
+import AccentHeading from "@/components/atoms/AccentHeading";
+import MainHeadline from "@/components/atoms/MainHeadline";
 import { motion } from "framer-motion";
+import { ImageAtom } from "@/components/atoms/Image";
 
 export const OurStorySection = () => {
   const features = [
-    "Measurable proven results",
-    "Customized business strategies", 
-    "Multi-industry expertise",
-    "Innovative real solutions",
-    "Reliable expert guidance",
-    "Support for long-term"
+    "Proven Case Results",
+    "Custom Legal Strategies",
+    "Multi-Jurisdiction Expertise",
+    "Innovative Dispute Resolution",
+    "Reliable Guidance",
+    "Long-Term Client Support",
   ];
 
   // Simple variants as fallback
@@ -20,7 +23,7 @@ export const OurStorySection = () => {
   };
 
   return (
-    <section className="py-20 bg-white dark:bg-gray-900">
+    <section className="py-20 bg-background-light dark:bg-background-dark">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           
@@ -31,22 +34,28 @@ export const OurStorySection = () => {
             className="space-y-8"
           >
             <div className="space-y-6">
-              <h2 className="text-accent-600 text-sm uppercase tracking-wider font-semibold">
-                About us
-              </h2>
+              <AccentHeading size="sm" gradient="linear-gradient(90deg, #4361EE 0%, #3A0CA3 100%)">
+          About us
+        </AccentHeading>
+               <MainHeadline 
               
-              <h1 className="text-4xl font-bold text-gray-900 dark:text-white leading-tight">
-                Unlock our expertise to drive{" "}
+              gradientStyle="partial"
+              size="lg"
+              className="mb-2"
+              align="left"
+            >
+Unlock Our Expertise for Your Success
+            </MainHeadline>
+              
+              {/* <h1 className="text-4xl font-bold text-gray-900 dark:text-white leading-tight">
+                {" "}
                 <span className="text-accent-600 dark:text-accent-400">
-                  success across industries
+                  
                 </span>
-              </h1>
+              </h1> */}
               
               <p className="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-                Leverage our deep industry knowledge and innovative strategies to 
-                achieve the best of our business growth. Our tailored solutions 
-                ensure success across diverse sectors by addressing your unique 
-                challenges and opportunities.
+    With 20+ years navigating Ethiopian law, Zelalem & Yonas blends compassion and innovation to deliver tailored solutions. From startups to families, we turn complex challenges into clear victories, serving Addis Ababa and beyond.
               </p>
             </div>
 
@@ -78,8 +87,16 @@ export const OurStorySection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-gray-200 dark:bg-gray-700 h-96 flex items-center justify-center">
-              <p className="text-gray-500">Image Placeholder</p>
+            {/* Use ImageAtom to render a public image from /public. Filename contains a space so encode it */}
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-gray-200 dark:bg-gray-700 ">
+              <ImageAtom
+                src="/our%20story.jpg"
+                alt="Our Story - Zelalem & Yonas Law Office"
+                width={1200}
+                height={720}
+                className="h-96 w-full rounded-2xl object-cover"
+                priority={false}
+              />
             </div>
           </motion.div>
 

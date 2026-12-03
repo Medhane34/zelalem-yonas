@@ -40,26 +40,52 @@ const iconMap: Record<string, React.ComponentType<any>> = {
   lock: LockClosedIcon,
 };
 
+/**
+ * Split a stat like "$180M", "97%", "<6 mo" or "18/20" into the parts around
+ * the number so counting never turns it into "180$" or "NaN".
+ */
+const parseStatValue = (value: string) => {
+  const match = value.trim().match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!match) return null;
+
+  const [, prefix, digits, suffix] = match;
+
+  return {
+    prefix,
+    suffix,
+    target: Number(digits),
+    decimals: digits.includes(".") ? 1 : 0,
+  };
+};
+
 const AnimatedStat = ({ value, label, iconName }: Stat) => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [displayValue, setDisplayValue] = useState("0");
+  const [count, setCount] = useState(0);
+  const parsed = parseStatValue(value);
 
   useEffect(() => {
-    if (isInView) {
-      const numValue = parseFloat(value.replace(/[%$]/g, '')) || 0;
-      const duration = 1500;
-      const startTime = Date.now();
-      const animate = () => {
-        const elapsed = Date.now() - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const current = numValue * progress;
-        setDisplayValue(current.toFixed(0) + (value.includes('%') ? '%' : value.includes('$') ? '$' : ''));
-        if (progress < 1) requestAnimationFrame(animate);
-      };
-      animate();
-    }
+    if (!isInView || !parsed) return;
+
+    const duration = 1500;
+    const startTime = performance.now();
+    let frame = 0;
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      setCount(parsed.target * progress);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isInView, value]);
+
+  // Values without a number in them ("<6 mo" is handled above, but be safe).
+  const displayValue = parsed
+    ? `${parsed.prefix}${count.toFixed(parsed.decimals)}${parsed.suffix}`
+    : value;
 
   const Icon = iconMap[iconName] || TrophyIcon;
 
@@ -72,7 +98,7 @@ const AnimatedStat = ({ value, label, iconName }: Stat) => {
       className="text-center p-4"
     >
       <Icon className="w-12 h-12 mx-auto mb-3 text-accent-500" />
-      <div className="text-4xl lg:text-5xl font-bold text-white mb-1">
+      <div className="text-4xl lg:text-5xl font-bold text-white mb-1 tabular-nums">
         {displayValue}
       </div>
       <p className="text-white/80 text-sm lg:text-base uppercase tracking-wide">
@@ -88,7 +114,7 @@ export const OutcomesSnapshotSection = ({ service }: OutcomesSnapshotSectionProp
   if (stats.length === 0) return null;
 
   return (
-    <section className="relative py-16 lg:py-24 overflow-hidden  left-1/2 right-1/2 w-screen -mx-[50vw]">
+    <section className="relative py-16 lg:py-24 overflow-hidden left-1/2 right-1/2 w-screen -mx-[50vw]">
       {/* Dynamic Background Image */}
       <Image
         src={service.statsImage || "/images/services/default-stats-bg.jpg"}

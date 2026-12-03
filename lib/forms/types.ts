@@ -5,6 +5,6 @@ export interface ContactData {
   phone: string;
   message: string;
   serviceSlug?: string; // Optional for service forms
-  pageType: string; // e.g., "home", "about"2
+  pageType: string; // e.g., "home", "about"
   formId: string; // For GA, e.g., "cta-criminal-tax"
-}2
+}

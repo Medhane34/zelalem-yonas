@@ -6,6 +6,8 @@ import { staggerContainer, fadeVariants, cardVariants } from "@/lib/motion";
 /* import { Heading } from "@/components/atoms/Heading";
  */import { Paragraph } from "@/components/atoms/Paragraph";
 import { ValueCard } from "@/components/molecules/";
+import AccentHeading from "@/components/atoms/AccentHeading";
+import MainHeadline from "@/components/atoms/MainHeadline";
 
 
 export const ValuesSection = () => {
@@ -33,27 +35,34 @@ export const ValuesSection = () => {
     },
     {
       id: 4,
-      title: "Innovative Solutions",
-      description: "We combine traditional expertise with modern strategies.",
+      title: "Confidentiality",
+      description: "Confidentiality is the foundation of every client relationship. Your trust is our priority, guaranteed by legal privilege and ethical duty.",
       icon: "LightBulbIcon",
       offset: false
     }
   ];
 
   return (
-    <section className="py-20 bg-white dark:bg-gray-900">
+    <section className="py-20 bg-background-light dark:bg-background-dark">
       <div className="container mx-auto px-4 max-w-7xl">
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-20">
-          <h2 className="text-brand-600 text-lg uppercase tracking-wider mb-4">
-            Our Core Values
-          </h2>
+         <AccentHeading size="sm" gradient="linear-gradient(90deg, #4361EE 0%, #3A0CA3 100%)">
+          Our Core Values
+        </AccentHeading>
+          
+           <MainHeadline 
+              
+              gradientStyle="partial"
+              size="lg"
+              className="mb-2"
+            >
+              The Foundation of Excellence & Integrity
+            </MainHeadline>
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-6">
-            The Foundation of Excellence & Integrity
+            
           </h1>
-          <p className="text-lg text-gray-700 dark:text-gray-300">
-            These principles guide our approach to legal representation.
-          </p>
+          {/* €2222 */}
         </div>
 
         {/* Cards without motion */}

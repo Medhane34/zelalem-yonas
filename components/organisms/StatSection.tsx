@@ -16,6 +16,7 @@ import {
 import { BriefcaseIcon, UsersIcon, CalendarIcon, TrophyIcon } from "@heroicons/react/24/outline";
 import MainHeadline from "../atoms/MainHeadline/MainHeadline";
 import AccentHeading from "../atoms/AccentHeading/AccentHeading";
+import { SolidButton } from "../atoms";
 
 interface Stat {
   label: string;
@@ -25,11 +26,11 @@ interface Stat {
 }
 
 const stats: Stat[] = [
-  { label: "PROJECTS DELIVERED", value: 200, suffix: "+", icon: BriefcaseIcon },
-  { label: "HAPPY CLIENTS", value: 100, suffix: "+", icon: UsersIcon },
-  { label: "YEARS OF EXPERIENCE", value: 15, icon: CalendarIcon },
-  { label: "CLIENTS SATISFACTION", value: 95, suffix: "%", icon: TrophyIcon },
-];
+  { label: "Cases Won", value: 500, suffix: "+", icon: BriefcaseIcon },
+    { label: "Happy Clients", value: 100, suffix: "+", icon: UsersIcon },
+    { label: "Years Experience", value: 15, icon: CalendarIcon },
+    { label: "Satisfaction Rate", value: 95, suffix: "%", icon: TrophyIcon }
+  ];
 
 const AnimatedCounter = ({
   end,
@@ -97,7 +98,7 @@ export const StatSection = () => {
               mb-2"
               animate="slide-up"
             >
-            WE TURN IDEAS INTO VISUAL MASTERPIECES
+    Expert Legal Guidance You Can Trust
             </MainHeadline>
 
         
@@ -111,19 +112,17 @@ export const StatSection = () => {
               size="base"
               className="text-gray-600 dark:text-gray-300"
             >
-              Whether it&apos;s an engaging explainer video, a vibrant social media campaign, or captivating motion graphics, we bring creativity and expertise to every project.
+             With over 15 years of experience, Zelalem & Yonas Law Office delivers compassionate, results-driven advocacy for families, businesses, and individuals across Ethiopia. From estate planning to corporate disputes, we turn complex challenges into clear victories.
             </Paragraph>
 
             <motion.div variants={fadeVariants}>
-              <Link
+              <SolidButton
                 href="/about"
-                variant="accent"
                 size="lg"
-                icon="ArrowLeftIcon"
                 className="inline-block text-accent-600 dark:text-accent-400 hover:text-accent-700 dark:hover:text-accent-300"
               >
                 Know More About Us
-              </Link>
+              </SolidButton>
             </motion.div>
           </div>
         </motion.div>

@@ -1,17 +1,16 @@
-import { client } from '@/lib/sanity';
-import { postsQuery, categoriesQuery, authorsQuery } from '@/lib/queries/blog';
 import { urlFor } from '@/lib/sanity';
+import { getLatestPosts, getCategories, getAuthors } from '@/lib/queries/blog';
 
 export async function fetchPosts() {
-  return await client.fetch(postsQuery);
+  return await getLatestPosts();
 }
 
 export async function fetchCategories() {
-  return await client.fetch(categoriesQuery);
+  return await getCategories();
 }
 
 export async function fetchAuthors() {
-  return await client.fetch(authorsQuery);
+  return await getAuthors();
 }
 
 export function formatDate(dateString: string) {

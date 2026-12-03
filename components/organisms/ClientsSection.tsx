@@ -11,6 +11,8 @@ interface Client {
   name: string;
   logo: string;
   alt: string;
+  width?: number;
+  rotate?: number;
 }
 
 interface ClientsSectionProps {

@@ -14,6 +14,18 @@ import { TestimonialsSection } from "@/components/organisms/TestimonialsSection"
 import { ClientsSection } from "@/components/organisms/ClientsSection";
 import { BlogPreviewSection } from "@/components/blog/BlogPreviewSection";
 import { getLatestPosts } from '@/lib/queries/blog';
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Home",
+  description: "Leading law firm in Addis Ababa, Ethiopia. Expert in Criminal, Family, Investment & Construction Law. Free consultation.",
+  openGraph: {
+    images: ["/og-home.jpg"],
+  },
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default async function Home() {
   const posts = await getLatestPosts();
@@ -88,24 +100,13 @@ export default async function Home() {
         Call Us Now
       </LinkStyle>
       </div> */}
-    <HeroSection
+   <HeroSection
   title="Expert Legal Solutions"
-  subtitle="Over 20 Years Serving Clients with Excellence"
-  heroImage="/hero-law.jpg"
+  subtitle="Over 15 Years Serving Clients with Excellence"
+  heroImage="/home-hero.jpg"
   imageAlt="Law firm team"
-  stats={[
-    {
-      id: "1", value: "500+", label: "Cases Won",
-    },
-    {
-      id: "2", value: "98%", label: "Success Rate",
-    },
-    {
-      id: "3", value: "15+", label: "Years Experience",
-    },
-  ]}
   ctaButtons={[
-    { text: "Book Consultation", href: "/contact", variant: "brand" },
+    { text: "Book Consultation", href: "/contact#form", variant: "brand" },
     { text: "Learn More", href: "/about", variant: "outline" },
   ]}
 />
@@ -141,18 +142,13 @@ export default async function Home() {
 />
 <ClientsSection
   clients={[
-    { id: "1", name: "Airbnb", logo: "/clients/airbnb.svg", alt: "Airbnb", width: 100, rotate: -5 },
-    { id: "2", name: "Dropbox", logo: "/clients/dropbox.svg", alt: "Dropbox", width: 110 },
+    { id: "1", name: "Airbnb", logo: "/logo-1.jpeg", alt: "Airbnb", width: 100, rotate: -5 },
+    { id: "2", name: "Dropbox", logo: "/logo-2.jpeg", alt: "Dropbox", width: 110 },
     { id: "3", name: "FedEx", logo: "/clients/fedex.svg", alt: "FedEx", width: 130, rotate: 3 },
     { id: "4", name: "Juniper", logo: "/clients/juniper.svg", alt: "Juniper", width: 100 },
-    { id: "5", name: "Falcon", logo: "/clients/falcon.svg", alt: "Falcon", width: 120, rotate: -8 },
-    { id: "6", name: "Arista", logo: "/clients/arista.svg", alt: "Arista", width: 110 },
-    { id: "7", name: "Logitech", logo: "/clients/logitech.svg", alt: "Logitech", width: 130, rotate: 5 },
-    { id: "8", name: "Bitcoin", logo: "/clients/bitcoin.svg", alt: "Bitcoin", width: 90, rotate: -3 },
-  ]}
+   ]}
 />
 <BlogPreviewSection posts={posts} />
     </section>
   );
 }
-pnpm add date-fnspnpm add date-fnspnpm add date-fns

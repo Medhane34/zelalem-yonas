@@ -3,14 +3,15 @@ import { notFound } from "next/navigation";
 import { services } from "@/types/services";
 import { Metadata } from "next";
 import {
-    FAQSection,
-    FeaturesSection,
+  FAQSection,
+  FeaturesSection,
   OutcomesSnapshotSection,
+  OverviewSection,
   ProcessSection,
- 
+  SectionNav,
 } from "@/components/service-detail";
 import { HeroWithFloatingBar } from "@/components/organisms";
-import { CTASection } from "@/components/forms/CTASection";
+import { HorizontalContactForm } from "@/components/forms/HorizontalContactForm";
 
 type Props = {
   params: Promise<{ slug: string }>; // ← ASYNC
@@ -38,22 +39,66 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   if (!service) notFound();
 
+  // Keep the in-page nav to sections that actually render.
+  const navSections = [
+    { id: "overview", label: "Overview" },
+    ...(service.process.length > 0 ? [{ id: "process", label: "How it works" }] : []),
+    ...(service.stats.length > 0 ? [{ id: "outcomes", label: "Outcomes" }] : []),
+    ...(service.features.length > 0 ? [{ id: "features", label: "What we handle" }] : []),
+    ...(service.faqs.length > 0 ? [{ id: "faq", label: "FAQ" }] : []),
+    { id: "contact", label: "Contact" },
+  ];
+
   return (
     <>
-      {/* <HeroSection service={service} /> */}
       <HeroWithFloatingBar hero={service.hero} />
-      {/* <AboutSection service={service} /> */}
-      {/* <FeaturesSection service={service} /> */}
+
+      <SectionNav
+        sections={navSections}
+        contactUrl={service.hero.contactUrl ?? `/contact?service=${service.slug}`}
+      />
+
+      <div id="overview" className="scroll-mt-32">
+        <OverviewSection service={service} />
+      </div>
+
       {service.process.length > 0 && (
-        <ProcessSection service={{ process: service.process, iconName: service.iconName }} />
+        <div id="process" className="scroll-mt-32">
+          <ProcessSection
+            service={{ process: service.process, iconName: service.iconName }}
+          />
+        </div>
       )}
-      {service.stats.length > 0 && <OutcomesSnapshotSection service={service} />}
-      {service.features.length > 0 && <FeaturesSection service={service} />}
-      {service.faqs.length > 0 && <FAQSection service={service} />}
-      <CTASection service={service} /> {/* ← Form displays here */}22
-      {/* <TeamSection service={service} /> */}
-      {/* <FAQSection service={service} /> */}
-      {/* <CTASection service={service} /> */}
+
+      {service.stats.length > 0 && (
+        <div id="outcomes" className="scroll-mt-32">
+          <OutcomesSnapshotSection service={service} />
+        </div>
+      )}
+
+      {service.features.length > 0 && (
+        <div id="features" className="scroll-mt-32">
+          <FeaturesSection service={service} />
+        </div>
+      )}
+
+      {service.faqs.length > 0 && (
+        <div id="faq" className="scroll-mt-32">
+          <FAQSection service={service} />
+        </div>
+      )}
+
+      <div id="contact" className="scroll-mt-32">
+        <HorizontalContactForm
+          title={`Ready to talk about ${service.title.toLowerCase()}?`}
+          subtext={service.hero.description}
+          buttonText="Schedule consultation"
+          pageType={`service:${service.slug}`}
+          formId={`cta-${service.slug}`}
+          serviceSlug={service.slug}
+          formFields={service.formFields}
+        />
+      </div>
     </>
   );
 }

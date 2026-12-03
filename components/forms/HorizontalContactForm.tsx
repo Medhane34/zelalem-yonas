@@ -1,72 +1,76 @@
 // components/forms/HorizontalContactForm.tsx
 "use client";
 
-import { motion } from "framer-motion";
+import type { FormField } from "@/types/services";
+import { Paragraph } from "../atoms";
+import MainHeadline from "../atoms/MainHeadline";
 import { ContactForm } from "./ContactForm";
-import { fadeVariants } from "@/lib/motion";
-import Image from "next/image";
+import { ServiceCTAForm } from "./ServiceCTAForm";
+import { OfficeDetails } from "@/components/molecules/contact/OfficeDetails";
 
 interface HorizontalContactFormProps {
   title: string;
   subtext: string;
   buttonText: string;
-  imageSrc?: string | null; // e.g., "/images/home-cta.jpg"
-  pageType: string; // e.g., "home"
-  formId: string; // e.g., "home-cta"
-  serviceSlug?: string; // Optional for service pages
+  pageType: string;
+  formId: string;
+  serviceSlug?: string;
+  /** When provided, the practice-specific fields replace the generic form. */
+  formFields?: FormField[];
 }
 
 export const HorizontalContactForm = ({
   title,
   subtext,
-  buttonText,
-  imageSrc,
   pageType,
   formId,
   serviceSlug,
+  formFields,
 }: HorizontalContactFormProps) => {
   return (
-    <section className="py-16 bg-brand-50 dark:bg-brand-900/20">
-      <div className="container mx-auto px-4">
-        <motion.div
-          variants={fadeVariants}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          className="grid md:grid-cols-2 gap-8 items-center"
-        >
-          {/* Left: Image */}
-          <div className="relative h-64 md:h-80">
-            {imageSrc ? (
-              <Image
-                src={imageSrc}
-                alt={`${title} - Get in touch`}
-                fill
-                className="object-cover rounded-xl shadow-lg"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            ) : (
-              <div className="w-full h-full rounded-xl bg-slate-200 dark:bg-slate-700" />
-            )}
+    <section className="py-20 bg-background-light dark:bg-background-dark">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start  p-4">
+
+          {/* Left Column: Office Details */}
+          <div className="space-y-8  p-4">
+            {/* Section Header */}
+            <div className="space-y-4">
+               <MainHeadline
+              gradientStyle="partial"
+              size="lg"
+              className="mb-2"
+              align="left"
+            >
+              {title}
+            </MainHeadline>
+
+              <Paragraph className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+                {subtext}
+              </Paragraph>
+            </div>
+
+            {/* Office Details Card */}
+            <OfficeDetails />
           </div>
 
-          {/* Right: Text + Form */}
-          <div className="space-y-6">
-            <motion.div variants={fadeVariants}>
-              <h2 className="text-2xl font-bold text-text-light dark:text-text-dark">
-                {title}
-                </h2>
-              <motion.h2/>
-              <p className="text-text-light/70 dark:text-text-dark/70">
-                {subtext}
-              </p>
-            </motion.div>
-            <ContactForm
-              serviceSlug={serviceSlug}
-              formId={formId}
-            />
+          {/* Right Column: Contact Form */}
+          <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 lg:p-10 shadow-card border border-gray-200 dark:border-gray-700 ">
+            {formFields && formFields.length > 0 ? (
+              <ServiceCTAForm
+                serviceSlug={serviceSlug ?? ""}
+                pageType={pageType}
+                formId={formId}
+                formFields={formFields}
+              />
+            ) : (
+              <ContactForm
+                serviceSlug={serviceSlug}
+                formId={formId}
+              />
+            )}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

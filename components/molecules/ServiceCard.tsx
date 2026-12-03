@@ -44,7 +44,7 @@ export const ServiceCard = ({ title, description, icon: Icon, dark = false, slug
        href={`/services/${slug}`}
         variant="accent"
         size="sm"
-        icon="ArrowLeftIcon"
+        icon="ArrowLongRightIcon"
         className={dark ? "text-white hover:text-accent-300" : "text-accent-600 dark:text-accent-400 hover:text-accent-700 dark:hover:text-accent-300"}
       >
         Read More

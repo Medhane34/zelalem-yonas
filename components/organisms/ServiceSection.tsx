@@ -15,24 +15,65 @@ import {
   BanknotesIcon,
   ShieldCheckIcon,
   ChartBarIcon,
+  CheckBadgeIcon,
+  HeartIcon,
+  UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import { staggerContainer, fadeVariants, slideUp } from "@/lib/motion";
 import AccentHeading from "../atoms/AccentHeading";
 import MainHeadline from "../atoms/MainHeadline";
 
+// Updated allServices array (for service list/component)
 const allServices = [
-  { title: "Criminal Tax Law", description: "Our team of experienced tax attorneys and experts is here to provide you with valuable.", icon: ScaleIcon, slug: "criminal-tax-law" },
-  { title: "Estate Planning & Taxation", description: "From understanding the latest tax code changes to exploring tax planning strategies.", icon: DocumentIcon, slug: "criminal-tax-law" },
-  { title: "State & Local Taxation", description: "Explore our informative articles, guides, and tools to gain a better grasp of tax laws.", icon: BuildingLibraryIcon, dark: true , slug: "criminal-tax-law"},
-  { title: "Tax Planning & Compliance", description: "We aim to simplify the intricacies of tax law, making it accessible and relevant to you.", icon: DocumentCheckIcon, slug: "criminal-tax-law" },
-  { title: "International Taxation", description: "Whether you're dealing with income tax, estate tax, business tax, or any other aspect.", icon: GlobeAltIcon, slug: "criminal-tax-law" },
-  { title: "Property Taxes", description: "Tax strategy, or a legal professional in the search of the latest updates and insights.", icon: HomeIcon, slug: "criminal-tax-law" },
-  // Load More (3 more)
-  { title: "Corporate Tax", description: "Navigate complex corporate tax structures with expert guidance and compliance support.", icon: BanknotesIcon, slug: "criminal-tax-law" },
-  { title: "Audit Defense", description: "Protect your interests with strategic defense during IRS or state tax audits.", icon: ShieldCheckIcon, slug: "criminal-tax-law" },
-  { title: "Tax Analytics", description: "Leverage data-driven insights to optimize tax efficiency and forecast liabilities.", icon: ChartBarIcon, slug: "criminal-tax-law" },
+  { 
+    title: "Criminal Law", 
+    description: "Comprehensive criminal defense services for clients accused of offenses under Ethiopian law.", 
+    icon: ScaleIcon, 
+    slug: "criminal-law" 
+  },
+  { 
+    title: "Construction Law", 
+    description: "Legal support for construction contracts, disputes, and compliance in Ethiopia.", 
+    icon: BuildingLibraryIcon, 
+    slug: "construction-law" 
+  },
+  { 
+    title: "Litigation & Arbitration", 
+    description: "Expert litigation and arbitration services for business and individual disputes.", 
+    icon: CheckBadgeIcon, 
+    slug: "litigation-arbitration" 
+  },
+  { 
+    title: "Labour Law", 
+    description: "Comprehensive labour law services for employers and employees in Ethiopia.", 
+    icon: UserGroupIcon, 
+    slug: "labour-law" 
+  },
+  { 
+    title: "Investment Law", 
+    description: "Legal support for foreign direct investment and joint ventures in Ethiopia.", 
+    icon: GlobeAltIcon, 
+    slug: "investment-law" 
+  },
+  { 
+    title: "Property Taxes", 
+    description: "Expert property tax appeals and optimization for Ethiopian property owners.", 
+    icon: HomeIcon, 
+    slug: "property-taxes" 
+  },
+  { 
+    title: "Family Law", 
+    description: "Sensitive family law services including divorce, custody, and adoption in Ethiopia.", 
+    icon: HeartIcon, 
+    slug: "family-law" 
+  },
+  { 
+    title: "Succession Case", 
+    description: "Expert handling of inheritance disputes and succession planning in Ethiopia.", 
+    icon: DocumentIcon, 
+    slug: "succession-case" 
+  },
 ];
-
 const INITIAL_COUNT = 6;
 
 export const ServiceSection = () => {
@@ -97,7 +138,7 @@ export const ServiceSection = () => {
                   title={service.title}
                   description={service.description}
                   icon={service.icon}
-                  dark={service.dark}
+                  // dark={service.dark} // Removed as 'dark' property does not exist on service objects
                   slug={service.slug} // ← PASS
                 />
               </motion.div>

@@ -10,16 +10,13 @@ import globals from "globals";
 import tsParser from "@typescript-eslint/parser";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import js from "@eslint/js";
-import { FlatCompat } from "@eslint/eslintrc";
+import js from '@eslint/js/src/index.js'; // Step 4 from guide
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const compat = new FlatCompat({
-    baseDirectory: __dirname,
-    recommendedConfig: js.configs.recommended,
-    allConfig: js.configs.all
-});
+// NOTE: Some build environments (like Vercel) may not have the
+// `@eslint/eslintrc` package available. To avoid hard failures during
+// install/build, we avoid importing `FlatCompat` from that package and
+// instead use a straightforward extends array. This keeps the config
+// self-contained and avoids adding `@eslint/eslintrc` to devDependencies.
 
 export default defineConfig([globalIgnores([
     ".now/*",
@@ -43,13 +40,14 @@ export default defineConfig([globalIgnores([
     "!**/react-shim.js",
     "!**/tsup.config.ts",
 ]), {
-    extends: fixupConfigRules(compat.extends(
+    // Use a plain extends array so we don't depend on @eslint/eslintrc at build time.
+    extends: fixupConfigRules([
         "plugin:react/recommended",
         "plugin:prettier/recommended",
         "plugin:react-hooks/recommended",
         "plugin:jsx-a11y/recommended",
         "plugin:@next/next/recommended",
-    )),
+    ]),
 
     plugins: {
         react: fixupPluginRules(react),

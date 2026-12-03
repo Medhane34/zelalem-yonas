@@ -28,7 +28,7 @@ export const HeroWithFloatingBar = ({ hero }: Props) => {
       initial="initial"
       animate="animate"
       variants={fadeVariants}
-      className="relative h-screen left-1/2 right-1/2 w-screen -mx-[50vw] 22overflow-hidden"
+      className="relative flex min-h-[85svh] w-full flex-col justify-center overflow-hidden"
     >
       {/* Hero Background Image */}
       {hero.heroImage ? (
@@ -46,7 +46,7 @@ export const HeroWithFloatingBar = ({ hero }: Props) => {
       <div className="absolute inset-0 bg-black/50" />
 
       {/* Hero Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4 text-white">
+      <div className="relative z-10 flex flex-col items-center justify-center px-4 py-24 text-center text-white">
         <motion.h1
           variants={fadeVariants}
           className="text-5xl md:text-7xl font-bold max-w-5xl leading-tight"
@@ -87,7 +87,7 @@ export const HeroWithFloatingBar = ({ hero }: Props) => {
       </div>
 
       {/* Floating Consult Bar */}
-      <motion.div
+      {/* <motion.div
         initial={{ y: 100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -122,19 +122,19 @@ export const HeroWithFloatingBar = ({ hero }: Props) => {
             </Link>
           </div>
         </div>
-      </motion.div>
+      </motion.div> */}
 
       {/* Scroll Indicator */}
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      style={{ transform: 'translateY(50%)' }}  // ← 50% out (top half inside)
-      >
-        <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
-          <div className="w-1 h-3 bg-white/70 rounded-full mt-2" />
-        </div>
-      </motion.div>
+      <div className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2">
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ repeat: Infinity, duration: 1.5 }}
+        >
+          <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+            <div className="w-1 h-3 bg-white/70 rounded-full mt-2" />
+          </div>
+        </motion.div>
+      </div>
     </motion.section>
   );
 };

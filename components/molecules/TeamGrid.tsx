@@ -2,47 +2,34 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { staggerContainer, fadeVariants } from "@/lib/motion";
+import { staggerContainer } from "@/lib/motion";
 import { TeamMemberCard } from "./TeamMemberCard";
 
 export const TeamGrid = () => {
+  // -------------------------------------------------
+  // 2 real members (the other two are just placeholders
+  // for the design – you can delete them later)
+  // -------------------------------------------------
   const teamMembers = [
     {
       id: 1,
-      name: "Zelalem Abebe",
+      name: "Zelalem Teka Sima",
       title: "Senior Partner",
-      specialization: "Civil Litigation",
-      experience: "15+ years",
+      specialization: "Business Law",
+      experience: "15 years",
       image: "/images/team/zelalem.jpg",
-      link: "/team/zelalem"
+      link: "/team/zelalem",
     },
     {
       id: 2,
-      name: "Yonas Mekonnen", 
+      name: "Yonas Jarse Amele",
       title: "Managing Partner",
       specialization: "Business Law",
-      experience: "12+ years",
+      experience: "7 years",
       image: "/images/team/yonas.jpg",
-      link: "/team/yonas"
+      link: "/team/yonas",
     },
-    {
-      id: 3,
-      name: "Sara Johnson",
-      title: "Associate Attorney",
-      specialization: "Family Law", 
-      experience: "8+ years",
-      image: "/images/team/sara.jpg",
-      link: "/team/sara"
-    },
-    {
-      id: 4,
-      name: "Michael Chen",
-      title: "Legal Counsel",
-      specialization: "Real Estate",
-      experience: "10+ years",
-      image: "/images/team/michael.jpg", 
-      link: "/team/michael"
-    }
+    // you can add more later – the grid will keep centering
   ];
 
   return (
@@ -51,14 +38,18 @@ export const TeamGrid = () => {
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "-50px" }}
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+      className="
+        flex                /* flex instead of grid */
+        flex-wrap
+        justify-center      /* horizontal center */
+        items-center        /* vertical center (if you want it) */
+        gap-8               /* same spacing as before */
+        px-4
+        py-12
+      "
     >
       {teamMembers.map((member, index) => (
-        <TeamMemberCard
-          key={member.id}
-          member={member}
-          index={index}
-        />
+        <TeamMemberCard key={member.id} member={member} index={index} />
       ))}
     </motion.div>
   );

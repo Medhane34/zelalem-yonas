@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { ImageAtom } from '@/components/atoms/Image';
 import { SolidButton } from '@/components/atoms/Button';
+import MainHeadline from '../atoms/MainHeadline';
 
 // Native date formatter (NO date-fns!)
 const formatDate = (dateString: string): string => {
@@ -31,12 +32,20 @@ interface BlogPreviewSectionProps {
 
 export const BlogPreviewSection = ({ posts }: BlogPreviewSectionProps) => {
   return (
-    <section className="py-16 md:py-24 bg-white">
+    <section className="py-16 md:py-24 bg-background-light dark:bg-background-dark">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+           <MainHeadline 
+              
+              gradientStyle="partial"
+              size="lg"
+              className="mb-2"
+            >
+             Our Latest Blog Posts
+            </MainHeadline>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-            Our Latest Blog Posts
+            
           </h2>
           <Link href="/blog">
             <SolidButton
@@ -57,7 +66,7 @@ export const BlogPreviewSection = ({ posts }: BlogPreviewSectionProps) => {
               href={`/blog/${post.slug.current}`}
               className="group block"
             >
-              <article className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+              <article className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow overflow-hidden shadow-card hover:shadow-card-hover border border-gray-200 dark:border-gray-700">
                 {post.mainImage?.asset?.url && (
                   <div className="aspect-video overflow-hidden">
                     <ImageAtom

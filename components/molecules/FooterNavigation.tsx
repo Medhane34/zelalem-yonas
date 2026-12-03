@@ -11,37 +11,36 @@ export const FooterNavigation = () => {
     {
       title: "Firm",
       links: [
-        { label: "Our Story", href: "/about" },
-        { label: "Our Team", href: "/team" },
-        { label: "Our Values", href: "/values" },
-        { label: "Careers", href: "/careers" }
+        { label: "Our Story", href: "/about#ourstory" },
+        { label: "Our Team", href: "/about#team" },
+        { label: "Our Values", href: "/about#ourvalue" },
+        { label: "Our Motto", href: "/about#motto" }
       ]
     },
     {
       title: "Practice Areas",
       links: [
-        { label: "Civil Litigation", href: "/practice-areas/civil" },
-        { label: "Business Law", href: "/practice-areas/business" },
-        { label: "Family Law", href: "/practice-areas/family" },
-        { label: "Real Estate", href: "/practice-areas/real-estate" }
+        { label: "Criminal Law", href: "/services/criminal-tax-law" },
+        { label: "Labour Law", href: "/services/litigation-arbitration" },
+        { label: "Family Law", href: "services/corporate-tax" },
+        { label: "Construction Law", href: "/services/property-taxes" }
       ]
     },
     {
       title: "Resources",
       links: [
         { label: "Blog", href: "/blog" },
-        { label: "Case Studies", href: "/cases" },
-        { label: "Legal Resources", href: "/resources" },
+        { label: "Legal Resources", href: "/legal-resources" },
         { label: "FAQs", href: "/faq" }
       ]
     },
     {
       title: "Contact",
       links: [
-        { label: "Get in Touch", href: "/contact" },
-        { label: "Office Locations", href: "/locations" },
-        { label: "Phone: +1 (555) 123-4567", href: "tel:+15551234567" },
-        { label: "Email: info@zylaw.com", href: "mailto:info@zylaw.com" }
+        { label: "Get in Touch", href: "/contact#form" },
+        { label: "Office Locations", href: "/contact#map" },
+        { label: "Phone: +251921020290 | +251937443961 ", href: "tel:+251921020290" },
+        { label: "Email: info@zaylawethiopia.com.et", href: "info@zaylawethiopia.com.et" }
       ],
       cta: true
     }
@@ -87,6 +86,7 @@ export const FooterNavigation = () => {
                 color="accent"
                 size="sm"
                 className="w-full border-white/30 text-white hover:bg-white/10"
+                href="/contact"
               >
                 Schedule Consultation
               </OutlineButton>

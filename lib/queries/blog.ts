@@ -8,14 +8,16 @@ export interface Category {
 }
 
 export interface Post {
-  excerpt: string;
-  image: any;
-  body: never[];
-  relatedPosts: never[];
   _id: string;
   title: string;
-slug?: { current: string };  // ← FIXED: Object, not strings  excerpt: string;
+  slug?: { current?: string };
+  excerpt?: string;
   publishedAt: string;
+  /** Sanity system field, exposed as `updatedAt` in getPostBySlug. */
+  updatedAt?: string;
+  body: never[];
+  readingTime?: number;
+  relatedPosts?: Post[];
   mainImage?: {
     asset?: {
       url: string;
@@ -25,15 +27,25 @@ slug?: { current: string };  // ← FIXED: Object, not strings  excerpt: string;
   };
   author?: {
     name?: string;
-   avatar?: string;  // ← ADD THIS
+    bio?: any;
+    avatar?: string;
     image?: {
-      asset?: { url: string };
+      asset?: { url: string; metadata?: { lqip?: string } };
+      alt?: string;
     };
   };
+  /** Category references on the document (used to find related posts). */
+  categoryIds?: string[];
   categories?: Array<{
+    _id?: string;
     title?: string;
-    slug?: { current: string };
+    slug?: { current?: string };
   }>;
+  /** Legacy single pointer — the CMS stores `categories[]`, so prefer that. */
+  category?: {
+    title?: string;
+    slug?: { current?: string };
+  };
 }
 export const getPosts = async (limit = 3, skip = 0): Promise<Post[]> => {
   return client.fetch(
@@ -59,14 +71,25 @@ export const getPosts = async (limit = 3, skip = 0): Promise<Post[]> => {
   );
 };
 
+// Card-sized projection used for related posts
+const RELATED_POST_FIELDS = groq`
+  _id, title, slug, excerpt, publishedAt,
+  mainImage { asset-> { _id, url, metadata { lqip } }, alt },
+  "categories": categories[]-> { _id, title, slug { current } },
+  author-> { name, image { asset-> { url } } }
+`;
+
 // lib/queries/blog.ts (Update getPostBySlug)
 export const getPostBySlug = async (slug: string): Promise<Post | null> => {
   try {
-    return await client.fetch(
+    const post = await client.fetch<Post | null>(
       groq`*[_type == "post" && slug.current == $slug][0] {
   _id, title, slug, publishedAt, body, excerpt,
+  "updatedAt": _updatedAt,
 
-  // ← FIX: Get full image with asset URL
+  "categoryIds": categories[]._ref,
+  "categories": categories[]-> { _id, title, slug { current } },
+
   author-> {
     name,
     bio,
@@ -80,8 +103,6 @@ export const getPostBySlug = async (slug: string): Promise<Post | null> => {
     }
   },
 
-  category-> { title, slug, _ref },
-
   mainImage {
     asset-> {
       _id,
@@ -89,29 +110,48 @@ export const getPostBySlug = async (slug: string): Promise<Post | null> => {
       metadata { lqip }
     },
     alt
-  },
-
-  "relatedPosts": *[_type == "post" && category._ref == ^.category._ref && !(_id == ^._id)] | order(publishedAt desc) [0...3] {
-    _id, title, slug, excerpt, publishedAt,
-    mainImage {
-      asset-> {
-        _id,
-        url,
-        metadata { lqip }
-      },
-      alt
-    },
-    category-> { title },
-    author-> {
-      name,
-      image {
-        asset-> { url }
-      }
-    }
   }
 }`,
       { slug }
     );
+
+    if (!post) return null;
+
+    // Related posts share at least one category with this post.
+    const categoryIds = (post.categoryIds ?? []).filter(Boolean) as string[];
+    let relatedPosts: Post[] = [];
+
+    if (categoryIds.length > 0) {
+      relatedPosts = await client.fetch<Post[]>(
+        groq`*[
+          _type == "post" &&
+          publishedAt < now() &&
+          !(_id == $id) &&
+          count(categories[@._ref in $categoryIds]) > 0
+        ] | order(publishedAt desc) [0...3] {
+          ${RELATED_POST_FIELDS}
+        }`,
+        { id: post._id, categoryIds }
+      );
+    }
+
+    // Top up with the newest posts so the section never renders a single lonely card.
+    if (relatedPosts.length < 3) {
+      const exclude = [post._id, ...relatedPosts.map((item) => item._id)];
+      const fillers = await client.fetch<Post[]>(
+        groq`*[
+          _type == "post" &&
+          publishedAt < now() &&
+          !(_id in $exclude)
+        ] | order(publishedAt desc) [0...$limit] {
+          ${RELATED_POST_FIELDS}
+        }`,
+        { exclude, limit: 3 - relatedPosts.length }
+      );
+      relatedPosts = [...relatedPosts, ...fillers];
+    }
+
+    return { ...post, relatedPosts };
   } catch (error) {
     console.error('getPostBySlug error:', error);
     return null;

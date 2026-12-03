@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { Accordion, AccordionItem } from "@heroui/react";
 import { fadeVariants } from "@/lib/motion";
 import type { Service } from "@/types/services";
+import MainHeadline from "../atoms/MainHeadline";
+import { Paragraph } from "../atoms";
 
 interface FAQSectionProps {
   service: Pick<Service, "faqs">;
@@ -27,12 +29,17 @@ export const FAQSection = ({ service }: FAQSectionProps) => {
             viewport={{ once: true }}
             className="lg:col-span-1 space-y-4"
           >
-            <h2 className="text-3xl font-bold text-text-light dark:text-text-dark">
+            <MainHeadline
+              gradientStyle="partial"
+              size="lg"
+              className="mb-2"
+              align="left"
+            >
               Frequently Asked Questions
-            </h2>
-            <p className="text-text-light/70 dark:text-text-dark/70">
-              Quick answers to common concerns about {service.title.toLowerCase()}.
-            </p>
+            </MainHeadline>
+            <Paragraph className="text-text-light/70 dark:text-text-dark/70">
+              Quick answers to common concerns about this service.
+            </Paragraph>
           </motion.div>
 
           {/* Right Column: HeroUI Accordion */}

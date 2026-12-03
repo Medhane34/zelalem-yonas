@@ -47,7 +47,7 @@ const authorAvatar = authorImageObj?.asset?.url
     <motion.div
       variants={cardVariants}
       whileHover="hover"
-      className="group block rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow bg-white dark:bg-slate-800"
+      className="group block rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow bg-white dark:bg-slate-800 shadow-card hover:shadow-card-hover border border-gray-200 dark:border-gray-700"
     >
       <Link href={`/blog/${post.slug?.current}`} className="block">       <div className="relative h-48 overflow-hidden">
           <Image
@@ -60,11 +60,11 @@ const authorAvatar = authorImageObj?.asset?.url
             placeholder={blurDataURL ? "blur" : "empty"}
             blurDataURL={blurDataURL}
           />
-          <div className="absolute top-3 left-3">
+          {/* <div className="absolute top-3 left-3">
             <span className="inline-flex items-center gap-1 bg-white/90 backdrop-blur-sm text-brand-700 px-3 py-1 rounded-full text-xs font-medium">
               {category}
             </span>
-          </div>
+          </div> */}
         </div>
 
         <div className="p-5">
@@ -84,9 +84,9 @@ const authorAvatar = authorImageObj?.asset?.url
             <Image
               src={authorAvatar}
               alt={authorName}
-              width={10}
-              height={10}
-              className="rounded-full ring-2 ring-white/50"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-full object-cover ring-2 ring-white/50"
             />
             <span className="text-sm text-text-light/70 dark:text-text-dark/70">
               {authorName}

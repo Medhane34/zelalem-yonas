@@ -16,15 +16,14 @@ export const FeaturesSection = ({ service }: FeaturesSectionProps) => {
   if (features.length === 0) return null;
 
   return (
-    <section className="relative left-1/2 right-1/2 w-screen -mx-[50vw]  bg-background-light dark:bg-background-dark py-16 lg:py-24">
-      <div className="container mx-auto px-4">
-        {/* Header */}
+    <section className="relative w-full bg-background-light dark:bg-background-dark py-16 lg:py-24">
+      <div className="w-full mx-auto">
         <motion.h2
-          className="text-center text-3xl sm:text-4xl font-bold text-text-light dark:text-text-dark mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
+          className="mx-auto mb-12 max-w-2xl px-4 text-center text-3xl sm:text-4xl font-bold text-text-light dark:text-text-dark"
         >
           Key Features
         </motion.h2>
@@ -35,35 +34,41 @@ export const FeaturesSection = ({ service }: FeaturesSectionProps) => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-0" // No gap for seamless columns
+          className="grid grid-cols-1 md:grid-cols-3 gap-0 auto-rows-fr items-stretch"
         >
           {features.map((feature, index) => (
             <motion.div
               key={index}
               variants={staggerChild}
-              className="p-6 bg-gray-50 dark:bg-slate-800/50" // Flat tint only, no border/shadow/rounded
+              className="p-6 bg-gray-50 dark:bg-slate-800/50 h-full flex flex-col"
             >
               {/* Icon */}
               <Icon
-                name={feature.iconName}
+                // feature.iconName can be a plain string from CMS — cast to any to satisfy the Icon union type
+                name={feature.iconName as any}
                 size="lg"
                 variant="brand"
-                className="mx-auto mb-3" // No hover scale
+                className="mx-auto mb-3 flex-shrink-0"
               />
 
-              {/* Title & Desc */}
-              <h3 className="font-bold text-lg mb-2 text-text-light dark:text-text-dark text-center">
-                {feature.title}
-              </h3>
-              <p className="text-sm text-text-light/70 dark:text-text-dark/70 text-center leading-relaxed">
-                {feature.description}
-              </p>
+              {/* Title & Desc - center and allow description to grow so all cards align */}
+              <div className="flex-1 flex flex-col justify-center">
+                <h3 className="font-bold text-lg mb-2 text-text-light dark:text-text-dark text-center">
+                  {feature.title}
+                </h3>
+                <p className="text-sm text-text-light/70 dark:text-text-dark/70 text-center leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
 
               {/* Optional Stats (If Present) */}
               {feature.stats && feature.stats.length > 0 && (
                 <div className="flex flex-wrap justify-center gap-2 mt-2">
                   {feature.stats.map((stat, i) => (
-                    <span key={i} className="px-2 py-1 bg-white/30 dark:bg-slate-600/50 rounded text-xs">
+                    <span
+                      key={i}
+                      className="px-2 py-1 bg-white/30 dark:bg-slate-600/50 rounded text-xs"
+                    >
                       {stat}
                     </span>
                   ))}
