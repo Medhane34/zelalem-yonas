@@ -1,12 +1,10 @@
 // schemas/legalResource.ts
 import { defineType, defineField } from 'sanity';
-import { DocumentTextIcon } from '@sanity/icons';
 
 export const legalResource = defineType({
   name: 'legalResource',
   title: 'Legal Resource',
   type: 'document',
-  icon: DocumentTextIcon,
   fields: [
     defineField({
       name: 'title',
