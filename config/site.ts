@@ -1,11 +1,11 @@
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-  name: "Zelalem & Yonas Law",
-  shortName: "ZayLaw Office",
+  name: "Meridian Law Office",
+  shortName: "Meridian Law Office",
   description: "Leading law firm in Addis Ababa, Ethiopia. Expert in Criminal, Family, Investment & Construction Law.",
-  url: process.env.NEXT_PUBLIC_BASE_URL || "https://zelalem-yonas.vercel.app/",
-  ogImage: "/og-default.jpg",navItems: [
+  url: process.env.NEXT_PUBLIC_BASE_URL || "https://merdianlegal.vercel.app/",
+  ogImage: "/og-default.jpg", navItems: [
     {
       label: "Home",
       href: "/",
