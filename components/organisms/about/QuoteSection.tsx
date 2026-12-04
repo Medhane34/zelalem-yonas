@@ -2,23 +2,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { fadeVariants, scaleVariants } from "@/lib/motion";
+import { fadeVariants } from "@/lib/motion";
 import { QuoteDisplay } from "@/components/molecules/QuoteDisplay";
 
 export const QuoteSection = () => {
   return (
-    <section className="relative py-32 overflow-hidden  left-1/2 right-1/2 w-screen -mx-[50vw]">
-      {/* Background Image with Gradient Overlay */}
+    <section className="relative overflow-hidden py-24 md:py-32">
+      {/* Background Image with Gradient Overlay (gavel photograph, in /public) */}
       <div className="absolute inset-0">
-        <div 
-          className="w-full h-full bg-cover bg-center bg-no-repeat"
+        <div
+          className="h-full w-full bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: 'url("/images/backgrounds/law-library.jpg")', // Legal-themed image
+            backgroundImage: 'url("/Law%20Firm%20Picture%20(4).jpg")',
           }}
         />
         {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-900/80 via-brand-800/70 to-accent-900/60" />
-        
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-900/85 via-brand-800/75 to-accent-900/70" />
+
         {/* Subtle Pattern Overlay */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-brand-900/20 to-transparent" />
       </div>
@@ -29,7 +29,7 @@ export const QuoteSection = () => {
         initial="initial"
         whileInView="animate"
         viewport={{ once: true }}
-        className="relative container mx-auto px-4 max-w-4xl text-center"
+        className="relative container mx-auto max-w-4xl px-4 text-center"
       >
         <QuoteDisplay />
       </motion.div>

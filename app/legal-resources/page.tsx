@@ -13,12 +13,12 @@ import { formatDate, formatFileSize } from '@/utils/format';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Legal Resources | Zelalem & Yonas Law Office',
+  title: 'Legal Resources | Merdian Law Office',
   description:
     'Download free legal guides, templates, and publications from our Addis Ababa law firm.',
   alternates: { canonical: '/legal-resources' },
   openGraph: {
-    title: 'Legal Resources | Zelalem & Yonas Law Office',
+    title: 'Legal Resources | Merdian Law Office',
     description: 'Free legal guides and publications from our attorneys in Addis Ababa.',
   },
 };
@@ -51,7 +51,7 @@ export default async function LegalResourcesPage() {
               Prepared and reviewed by our attorneys
             </p>
             <p className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-              Every guide is written by the lawyers at Zelalem &amp; Yonas Law Office in Addis Ababa
+              Every guide is written by the lawyers at meridian &amp; Law Office in Addis Ababa
               and reviewed before it is published. They are general information, not legal advice.
             </p>
           </div>

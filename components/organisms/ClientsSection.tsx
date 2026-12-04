@@ -9,7 +9,8 @@ import MainHeadline from '../atoms/MainHeadline';
 interface Client {
   id: string;
   name: string;
-  logo: string;
+  /** Omit when the logo file is not in /public yet — a placeholder tile renders instead. */
+  logo?: string;
   alt: string;
   width?: number;
   rotate?: number;
@@ -53,13 +54,24 @@ export const ClientsSection = ({ clients }: ClientsSectionProps) => {
                 className="group"
               >
                 <div className="bg-white p-6 md:p-8 rounded-2xl shadow-md hover:shadow-xl transition-shadow flex items-center justify-center h-full">
-                  <ImageAtom
-                    src={client.logo}
-                    alt={client.alt}
-                    width={140}
-                    height={70}
-                    className="object-contain w-full h-auto max-w-[140px] filter grayscale group-hover:grayscale-0 transition-all duration-300"
-                  />
+                  {client.logo ? (
+                    <ImageAtom
+                      src={client.logo}
+                      alt={client.alt}
+                      width={140}
+                      height={70}
+                      className="object-contain w-full h-auto max-w-[140px] filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                    />
+                  ) : (
+                    <div className="flex h-16 w-full max-w-[140px] flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-gray-300 text-center dark:border-gray-600">
+                      <span className="text-[10px] uppercase tracking-wider text-gray-400">
+                        Logo placeholder
+                      </span>
+                      <span className="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                        {client.name}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}

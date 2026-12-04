@@ -20,7 +20,7 @@ export const FooterBottom = () => {
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           {/* Copyright */}
           <div className="text-gray-400 text-sm text-center md:text-left">
-            © {currentYear} Zelalem & Yonas Law Office. All rights reserved.
+            © {currentYear} Meridian Legal. All rights reserved.
           </div>
 
           {/* Legal Links + Back to Top */}
@@ -48,10 +48,10 @@ export const FooterBottom = () => {
                 size="sm"
                 className="text-gray-400 hover:text-white"
               >
-                Web Design By Aligoo 
+                Web Design By Aligoo
               </Link>
             </div>
-            
+
             {/* Back to Top Button */}
             <OutlineButton
               color="brand"

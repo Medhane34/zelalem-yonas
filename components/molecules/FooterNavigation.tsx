@@ -11,9 +11,9 @@ export const FooterNavigation = () => {
     {
       title: "Firm",
       links: [
-        { label: "Our Story", href: "/about#ourstory" },
+        { label: "Our Story", href: "/about#story" },
         { label: "Our Team", href: "/about#team" },
-        { label: "Our Values", href: "/about#ourvalue" },
+        { label: "Our Values", href: "/about#values" },
         { label: "Our Motto", href: "/about#motto" }
       ]
     },
@@ -39,8 +39,8 @@ export const FooterNavigation = () => {
       links: [
         { label: "Get in Touch", href: "/contact#form" },
         { label: "Office Locations", href: "/contact#map" },
-        { label: "Phone: +251921020290 | +251937443961 ", href: "tel:+251921020290" },
-        { label: "Email: info@zaylawethiopia.com.et", href: "info@zaylawethiopia.com.et" }
+        { label: "Phone: +251911417131 | +251920680068 ", href: "tel:+251921020290" },
+        { label: "Email: info@meridianlegal.com.et", href: "info@meridianlegal.com.et" }
       ],
       cta: true
     }
@@ -75,7 +75,7 @@ export const FooterNavigation = () => {
               </li>
             ))}
           </ul>
-          
+
           {/* CTA Button for Contact Section */}
           {section.cta && (
             <motion.div

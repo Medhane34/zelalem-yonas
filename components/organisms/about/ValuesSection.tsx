@@ -1,10 +1,6 @@
 // components/organisms/about/ValuesSection.tsx
 "use client";
 
-import { motion } from "framer-motion";
-import { staggerContainer, fadeVariants, cardVariants } from "@/lib/motion";
-/* import { Heading } from "@/components/atoms/Heading";
- */import { Paragraph } from "@/components/atoms/Paragraph";
 import { ValueCard } from "@/components/molecules/";
 import AccentHeading from "@/components/atoms/AccentHeading";
 import MainHeadline from "@/components/atoms/MainHeadline";
@@ -37,7 +33,7 @@ export const ValuesSection = () => {
       id: 4,
       title: "Confidentiality",
       description: "Confidentiality is the foundation of every client relationship. Your trust is our priority, guaranteed by legal privilege and ethical duty.",
-      icon: "LightBulbIcon",
+      icon: "LockClosedIcon",
       offset: false
     }
   ];
@@ -59,16 +55,12 @@ export const ValuesSection = () => {
             >
               The Foundation of Excellence & Integrity
             </MainHeadline>
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-6">
-            
-          </h1>
-          {/* €2222 */}
         </div>
 
-        {/* Cards without motion */}
+        {/* Cards without motion. Vertical offset lives in ValueCard only. */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-start  p-4">
           {values.map((value, index) => (
-            <div key={value.id} className={`${value.offset ? 'mt-8 lg:mt-12' : 'mt-0'}  p-2`}>
+            <div key={value.id} className="p-2">
               <ValueCard value={value} index={index} />
             </div>
           ))}

@@ -13,17 +13,17 @@ export const Navbar = () => {
   const [isPracticeAreasOpen, setIsPracticeAreasOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobilePracticeAreasOpen, setIsMobilePracticeAreasOpen] = useState(false);
-  
+
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   // Updated navigation items
   const navItems = [
-    { label: "Home", href: "/" }, 
-    { 
-      label: "Practice Areas", 
+    { label: "Home", href: "/" },
+    {
+      label: "Practice Areas",
       href: "/practice-areas",
-      hasDropdown: true 
+      hasDropdown: true
     },
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
@@ -31,22 +31,22 @@ export const Navbar = () => {
 
   // Practice Areas Dropdown Items
   // Updated practiceAreas array (for navbar/services dropdown)
-const practiceAreas = [
-  { label: "Criminal Law", description: "Comprehensive criminal defense services for clients accused of offenses under Ethiopian law.", href: "/services/criminal-law" },
-  { label: "Construction Law", description: "Legal support for construction contracts, disputes, and compliance in Ethiopia.", href: "/services/construction-law" },
-  { label: "Litigation & Arbitration", description: "Expert litigation and arbitration services for business and individual disputes.", href: "/services/litigation-arbitration" },
-  { label: "Labour Law", description: "Comprehensive labour law services for employers and employees in Ethiopia.", href: "/services/labour-law" },
-  { label: "Investment Law", description: "Legal support for foreign direct investment and joint ventures in Ethiopia.", href: "/services/investment-law" },
-  { label: "Property Taxes", description: "Expert property tax appeals and optimization for Ethiopian property owners.", href: "/services/property-taxes" },
-  { label: "Family Law", description: "Sensitive family law services including divorce, custody, and adoption in Ethiopia.", href: "/services/family-law" },
-  { label: "Succession Case", description: "Expert handling of inheritance disputes and succession planning in Ethiopia.", href: "/services/succession-case" },
-]; 
-  
+  const practiceAreas = [
+    { label: "Criminal Law", description: "Comprehensive criminal defense services for clients accused of offenses under Ethiopian law.", href: "/services/criminal-law" },
+    { label: "Construction Law", description: "Legal support for construction contracts, disputes, and compliance in Ethiopia.", href: "/services/construction-law" },
+    { label: "Litigation & Arbitration", description: "Expert litigation and arbitration services for business and individual disputes.", href: "/services/litigation-arbitration" },
+    { label: "Labour Law", description: "Comprehensive labour law services for employers and employees in Ethiopia.", href: "/services/labour-law" },
+    { label: "Investment Law", description: "Legal support for foreign direct investment and joint ventures in Ethiopia.", href: "/services/investment-law" },
+    { label: "Property Taxes", description: "Expert property tax appeals and optimization for Ethiopian property owners.", href: "/services/property-taxes" },
+    { label: "Family Law", description: "Sensitive family law services including divorce, custody, and adoption in Ethiopia.", href: "/services/family-law" },
+    { label: "Succession Case", description: "Expert handling of inheritance disputes and succession planning in Ethiopia.", href: "/services/succession-case" },
+  ];
+
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node) &&
-          triggerRef.current && !triggerRef.current.contains(event.target as Node)) {
+        triggerRef.current && !triggerRef.current.contains(event.target as Node)) {
         setIsPracticeAreasOpen(false);
       }
     };
@@ -71,14 +71,14 @@ const practiceAreas = [
     <nav className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex justify-between items-center h-16">
-          
+
           {/* LEFT: Logo */}
           <div className="flex-shrink-0">
             <NextLink href="/" className="flex items-center gap-3">
               <Logo />
               <div className="flex flex-col">
                 <p className="font-bold text-lg text-gray-900 dark:text-white leading-tight">
-                  Zelalem & Yonas
+                  MERIDIAN LEGAL
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-400 leading-tight">
                   Law Office
@@ -103,10 +103,10 @@ const practiceAreas = [
                         )}
                       >
                         {item.label}
-                        <svg 
+                        <svg
                           className={`w-4 h-4 transition-transform ${isPracticeAreasOpen ? 'rotate-180' : ''}`}
-                          fill="none" 
-                          stroke="currentColor" 
+                          fill="none"
+                          stroke="currentColor"
                           viewBox="0 0 24 24"
                         >
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -115,7 +115,7 @@ const practiceAreas = [
 
                       {/* Full Width Dropdown */}
                       {isPracticeAreasOpen && (
-                        <div 
+                        <div
                           ref={dropdownRef}
                           className="absolute left-1/2 transform -translate-x-1/2 mt-2 w-screen max-w-6xl bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden"
                         >
@@ -137,7 +137,7 @@ const practiceAreas = [
                                 </NextLink>
                               ))}
                             </div>
-                            
+
                             {/* View All CTA */}
                             <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 text-center">
                               <NextLink
@@ -171,7 +171,7 @@ const practiceAreas = [
           {/* RIGHT: Theme Switch & Mobile Menu */}
           <div className="flex items-center gap-4">
             <ThemeSwitch />
-            
+
             {/* Mobile Menu Button */}
             <button
               onClick={toggleMobileMenu}
@@ -201,16 +201,16 @@ const practiceAreas = [
                         className="flex items-center justify-between w-full py-3 px-4 text-gray-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors text-lg font-medium rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800"
                       >
                         <span>{item.label}</span>
-                        <svg 
+                        <svg
                           className={`w-5 h-5 transition-transform ${isMobilePracticeAreasOpen ? 'rotate-180' : ''}`}
-                          fill="none" 
-                          stroke="currentColor" 
+                          fill="none"
+                          stroke="currentColor"
                           viewBox="0 0 24 24"
                         >
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                         </svg>
                       </button>
-                      
+
                       {isMobilePracticeAreasOpen && (
                         <div className="mt-2 ml-4 space-y-2">
                           {practiceAreas.map((area) => (
@@ -231,7 +231,7 @@ const practiceAreas = [
                               </div>
                             </NextLink>
                           ))}
-                          
+
                           {/* Mobile View All */}
                           <NextLink
                             href="/practice-areas"

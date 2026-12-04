@@ -55,14 +55,9 @@ export const ValueCard = ({ value, index }: ValueCardProps) => {
 
         {/* Content */}
         <div className="flex-1 flex flex-col">
-          <h1 
-/*             level={3}
-            variant="default"
-            size="lg" */
-            className="mb-4 text-center group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors duration-300"
-          >
+          <h3 className="mb-4 text-center text-xl font-bold group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors duration-300">
             {value.title}
-          </h1>
+          </h3>
 
           <Paragraph 
             variant="default"

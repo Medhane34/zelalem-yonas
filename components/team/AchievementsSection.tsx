@@ -1,7 +1,7 @@
 // components/team/AchievementsSection.tsx
 "use client"
 import { motion } from 'framer-motion';
-import { TrophyIcon, BookOpenIcon, MicrophoneIcon } from '@heroicons/react/24/outline';
+import { TrophyIcon } from '@heroicons/react/24/outline';
 import { fadeVariants } from '@/lib/motion';
 import MainHeadline from '../atoms/MainHeadline';
 
@@ -13,18 +13,10 @@ interface AchievementsSectionProps {
   achievements: Achievement[];
 }
 
-const iconMap = {
-  'Super Lawyers': TrophyIcon,
-  'Best Lawyers': TrophyIcon,
-  'Published': BookOpenIcon,
-  'Speaker': MicrophoneIcon,
-  default: TrophyIcon,
-};
-
 export const AchievementsSection = ({ achievements }: AchievementsSectionProps) => {
   return (
-    <section className="py-16 md:py-24 bg-background-light dark:bg-background-dark">
-      <div className="max-w-4xl mx-auto px-4">
+    <section className="bg-white py-16 dark:bg-gray-900 md:py-24">
+      <div className="mx-auto max-w-4xl px-4">
         {/* <motion.h2
           variants={fadeVariants}
           initial="initial"
@@ -45,7 +37,7 @@ export const AchievementsSection = ({ achievements }: AchievementsSectionProps) 
         {achievements.length > 0 ? (
           <ul className="space-y-4">
             {achievements.map((achievement, index) => {
-              const Icon = TrophyIcon; // Default; customize based on text if needed
+              const Icon = TrophyIcon;
               return (
                 <motion.li
                   key={index}
@@ -53,10 +45,10 @@ export const AchievementsSection = ({ achievements }: AchievementsSectionProps) 
                   initial="initial"
                   whileInView="animate"
                   viewport={{ once: true }}
-                  className="flex items-start gap-4"
+                  className="flex items-start gap-4 rounded-2xl border border-gray-200 p-5 dark:border-gray-700"
                 >
                   <Icon className="w-6 h-6 text-brand-600 mt-1 flex-shrink-0" />
-                  <span className="text-gray-600 text-lg">
+                  <span className="text-lg text-gray-600 dark:text-gray-400">
                     {achievement.text}
                   </span>
                 </motion.li>

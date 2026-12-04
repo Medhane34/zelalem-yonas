@@ -3,12 +3,11 @@
 import { motion } from 'framer-motion';
 import { ScaleIcon, ShieldCheckIcon, DocumentTextIcon, BuildingOfficeIcon } from '@heroicons/react/24/outline';
 import { fadeVariants } from '@/lib/motion';
-import AccentHeading from '../atoms/AccentHeading';
 import MainHeadline from '../atoms/MainHeadline';
 
 interface PracticeArea {
-  area: string;
-  result: string;
+  area?: string | null;
+  result?: string | null;
 }
 
 interface PracticeAreasSectionProps {
@@ -25,8 +24,8 @@ const iconMap = {
 
 export const PracticeAreasSection = ({ practiceAreas }: PracticeAreasSectionProps) => {
   return (
-    <section className="py-16 md:py-24 bg-background-light dark:bg-background-dark">
-      <div className="max-w-4xl mx-auto px-4">
+    <section className="bg-white py-16 dark:bg-gray-900 md:py-24">
+      <div className="mx-auto max-w-4xl px-4">
         
          <MainHeadline 
               
@@ -48,16 +47,20 @@ export const PracticeAreasSection = ({ practiceAreas }: PracticeAreasSectionProp
                   initial="initial"
                   whileInView="animate"
                   viewport={{ once: true }}
-                  className="flex items-start gap-4"
+                  className="flex items-start gap-4 rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-800"
                 >
                   <Icon className="w-8 h-8 text-brand-600 mt-1 flex-shrink-0" />
                   <div>
-                    <h3 className="text-xl font-bold text-text-light dark:text-text-dark mb-2">
-                      {area.area}
-                    </h3>
-                    <p className="text-text-light dark:text-text-yellow-500 text-sm">
-                      {area.result}
-                    </p>
+                    {area.area && (
+                      <h3 className="mb-2 text-xl font-bold text-gray-900 dark:text-white">
+                        {area.area}
+                      </h3>
+                    )}
+                    {area.result && (
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        {area.result}
+                      </p>
+                    )}
                   </div>
                 </motion.div>
               );

@@ -10,21 +10,21 @@ interface PersonalStoryProps {
 
 export const PersonalStorySection = ({ story, name }: PersonalStoryProps) => {
   return (
-    <section className="py-16 md:py-24 bg-gray-50">
-      <div className="max-w-4xl mx-auto px-4 text-center">
+    <section className="border-b border-gray-200/70 bg-background-light py-16 dark:border-gray-700/60 dark:bg-background-dark md:py-24">
+      <div className="mx-auto max-w-4xl px-4 text-center">
         <motion.blockquote
           variants={fadeVariants}
           initial="initial"
           whileInView="animate"
           viewport={{ once: true }}
-          className="text-2xl md:text-3xl font-serif italic text-gray-700 leading-relaxed mb-6"
+          className="mb-6 font-serif text-2xl italic leading-relaxed text-gray-700 dark:text-gray-300 md:text-3xl"
         >
           "{story}"
         </motion.blockquote>
 
         <motion.p
           variants={fadeVariants}
-          className="text-sm text-gray-500 uppercase tracking-wide"
+          className="text-sm uppercase tracking-wide text-gray-500 dark:text-gray-400"
         >
           — {name}
         </motion.p>

@@ -26,36 +26,36 @@ export const OurStorySection = () => {
     <section className="py-20 bg-background-light dark:bg-background-dark">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          
+
           {/* TEXT COLUMN */}
-          <motion.div 
+          <motion.div
             {...fadeInUp}
             transition={{ duration: 0.6 }}
             className="space-y-8"
           >
             <div className="space-y-6">
               <AccentHeading size="sm" gradient="linear-gradient(90deg, #4361EE 0%, #3A0CA3 100%)">
-          About us
-        </AccentHeading>
-               <MainHeadline 
-              
-              gradientStyle="partial"
-              size="lg"
-              className="mb-2"
-              align="left"
-            >
-Unlock Our Expertise for Your Success
-            </MainHeadline>
-              
+                About us
+              </AccentHeading>
+              <MainHeadline
+
+                gradientStyle="partial"
+                size="lg"
+                className="mb-2"
+                align="left"
+              >
+                Unlock Our Expertise for Your Success
+              </MainHeadline>
+
               {/* <h1 className="text-4xl font-bold text-gray-900 dark:text-white leading-tight">
                 {" "}
                 <span className="text-accent-600 dark:text-accent-400">
                   
                 </span>
               </h1> */}
-              
+
               <p className="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-    With 20+ years navigating Ethiopian law, Zelalem & Yonas blends compassion and innovation to deliver tailored solutions. From startups to families, we turn complex challenges into clear victories, serving Addis Ababa and beyond.
+                With more than 15 years navigating Ethiopian law, Zelalem & Yonas Law Office blends compassion and innovation to deliver tailored solutions. From startups to families, we turn complex challenges into clear results, serving Addis Ababa and beyond.
               </p>
             </div>
 
