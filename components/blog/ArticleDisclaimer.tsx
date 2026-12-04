@@ -28,12 +28,12 @@ export const ArticleDisclaimer = ({
 
       {authorName && (
         <p className="mt-2">
-          Reviewed by {authorName}, Zelalem &amp; Yonas Law Office.
+          Reviewed by {authorName}, Meridian Law Office.
         </p>
       )}
 
       <p className="mt-2">
-        © {year} Zelalem &amp; Yonas Law Office · Addis Ababa, Ethiopia
+        © {year} Meridian Law Office · Addis Ababa, Ethiopia
       </p>
     </section>
   );

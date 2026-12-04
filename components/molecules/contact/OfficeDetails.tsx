@@ -9,14 +9,14 @@ import { Link } from "@/components/atoms/Link";
 export const OfficeDetails = () => {
   const officeInfo = {
     address: {
-      line1: "Megengna 24, Sisay Bldg, Office #205",
+      line1: "Bole 24, Sisay Bldg, Office #205",
       /* line2: "Law District, City, State 12345", */
       mapLink: "https://maps.google.com/?q=123+Legal+Avenue+Suite+500"
     },
     contact: {
-      phone: "0921020290 | 0937443961",
-      email: "info@zaylawethiopia.com.et",
-      emergency: "0921020290"
+      phone: "0921097680",
+      email: "info@meridianlawoffice.com.et",
+      emergency: "0921097680"
     },
     hours: {
       weekdays: "Monday - Friday: 9:00 AM - 6:00 PM",
@@ -44,7 +44,7 @@ export const OfficeDetails = () => {
             <Icon name="MapPinIcon" size="md" className="text-brand-600 dark:text-brand-400" />
           </div>
           <div className="flex-1">
-            
+
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
               Our Office Location
             </h3>
