@@ -12,7 +12,7 @@ export const FooterNavigation = () => {
       title: "Firm",
       links: [
         { label: "Our Story", href: "/about#story" },
-        { label: "Our Team", href: "/about#team" },
+        { label: "Our Team", href: "/team" },
         { label: "Our Values", href: "/about#values" },
         { label: "Our Motto", href: "/about#motto" }
       ]
